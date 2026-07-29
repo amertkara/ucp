@@ -1,14 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ucp.dev/schemas/shopping/declared_fields.json",
-  "name": "com.shopify.declared_fields",
+  "name": "dev.ucp.shopping.declared_fields",
   "title": "Declared Fields Extension",
-  "description": "Negotiates response-advertised JSON Schema contracts for reverse-domain-namespaced data bags attached to UCP shopping entities. Each schema in the response capability config validates the declared_fields value under the same reverse-domain key. Keys under the reserved com.shopify.fields.* namespace are well-known families whose semantics and rendering are fixed by this specification; all other keys are custom families rendered per the custom-tier profile or treated as opaque.",
+  "description": "Negotiates response-advertised JSON Schema contracts for reverse-domain-namespaced data bags attached to UCP shopping entities. Each schema in the response capability config validates the declared_fields value under the same reverse-domain key. Keys under the reserved dev.ucp.shopping.fields.* namespace are well-known families whose semantics and rendering are fixed by this specification; all other keys are custom families rendered per the custom-tier profile or treated as opaque.",
   "$defs": {
     "response_config": {
       "title": "Declared Fields Response Config",
       "type": "object",
-      "description": "Complete set of declared field family schemas. Each reverse-domain key maps directly to the JSON Schema for the object under the same key in declared_fields. For well-known family keys (com.shopify.fields.*) the key itself is the contract: the advertised schema MUST match the published family schema in #/$defs/families, and platforms that model the family key MUST treat the inline schema as advisory.",
+      "description": "Complete set of declared field family schemas. Each reverse-domain key maps directly to the JSON Schema for the object under the same key in declared_fields. For well-known family keys (dev.ucp.shopping.fields.*) the key itself is the contract: the advertised schema MUST match the published family schema in #/$defs/families, and platforms that model the family key MUST treat the inline schema as advisory.",
       "propertyNames": {
         "$ref": "../common/types/reverse_domain_name.json"
       },
@@ -29,7 +29,7 @@
       }
     },
     "families": {
-      "com.shopify.fields.gifting": {
+      "dev.ucp.shopping.fields.gifting": {
         "title": "Gifting",
         "description": "Gift context for the order: flag, message, recipient, and sender. Incidental; never priced (priced gift wrap belongs in a dedicated capability).",
         "type": "object",
@@ -61,7 +61,7 @@
         },
         "additionalProperties": false
       },
-      "com.shopify.fields.order_note": {
+      "dev.ucp.shopping.fields.order_note": {
         "title": "Order Note",
         "description": "Free-form note from the buyer about the order, distinct from delivery instructions.",
         "type": "object",
@@ -74,7 +74,7 @@
         },
         "additionalProperties": false
       },
-      "com.shopify.fields.delivery_instructions": {
+      "dev.ucp.shopping.fields.delivery_instructions": {
         "title": "Delivery Instructions",
         "description": "Handling guidance for the carrier or courier. Informational only; never changes rates, options, or delivery promises (scheduling belongs in a dedicated fulfillment capability).",
         "type": "object",
@@ -87,7 +87,7 @@
         },
         "additionalProperties": false
       },
-      "com.shopify.fields.procurement": {
+      "dev.ucp.shopping.fields.procurement": {
         "title": "Procurement Reference",
         "description": "Buyer-side purchasing references passed through to the order record.",
         "type": "object",
@@ -105,7 +105,7 @@
         },
         "additionalProperties": false
       },
-      "com.shopify.fields.company": {
+      "dev.ucp.shopping.fields.company": {
         "title": "Company",
         "description": "Company context for the purchase, distinct from B2B company objects and from tax identity.",
         "type": "object",
@@ -118,7 +118,7 @@
         },
         "additionalProperties": false
       },
-      "com.shopify.fields.date_of_birth": {
+      "dev.ucp.shopping.fields.date_of_birth": {
         "title": "Date of Birth",
         "description": "Buyer-provided birth date for non-gating purposes such as birthday programs. Age verification that gates completion is out of scope and belongs in a dedicated capability.",
         "type": "object",
@@ -131,7 +131,7 @@
         },
         "additionalProperties": false
       },
-      "com.shopify.fields.referral_source": {
+      "dev.ucp.shopping.fields.referral_source": {
         "title": "Referral Source",
         "description": "Buyer-reported acquisition context (\"how did you hear about us\"), distinct from platform-set technical attribution.",
         "type": "object",
@@ -149,7 +149,7 @@
         },
         "additionalProperties": false
       },
-      "com.shopify.fields.additional_contact": {
+      "dev.ucp.shopping.fields.additional_contact": {
         "title": "Additional Contact",
         "description": "A secondary or third-party contact for this order. The buyer's primary contact details are core UCP fields and MUST NOT be re-collected here.",
         "type": "object",
@@ -177,7 +177,7 @@
         },
         "additionalProperties": false
       },
-      "com.shopify.fields.membership": {
+      "dev.ucp.shopping.fields.membership": {
         "title": "Membership / Event",
         "description": "Member, student, or attendee context attached to the order. Benefit recognition and reward mechanics belong to the Loyalty extension.",
         "type": "object",
@@ -262,7 +262,7 @@
         }
       ]
     },
-    "com.shopify.declared_fields": {
+    "dev.ucp.shopping.declared_fields": {
       "response_schema": {
         "title": "Declared Fields Capability (Response)",
         "description": "Response declaration containing the active JSON Schema overlay bag.",
