@@ -16,12 +16,11 @@
 
 # Declared Fields Extension
 
-> **Status: exploration.** Vendored Shopify extension (`com.shopify.declared_fields`),
-> not submitted to the UCP Technical Council. Based on the `declared_fields`
-> counter-proposal sketched during review of the closed `additional_fields`
-> proposal (PR #481, commit `90d9198c`). Its purpose is to collect incidental
-> buyer data safely and to gather the usage evidence that decides which field
-> families graduate into first-class UCP capabilities.
+> **Status: draft for a future upstream proposal** (`dev.ucp.shopping.declared_fields`)
+> — the graduation variant of the vendored `com.shopify.declared_fields`
+> exploration. Based on the `declared_fields` counter-proposal sketched during
+> review of the closed `additional_fields` proposal (PR #481, commit
+> `90d9198c`). Not submitted to the Technical Council.
 
 ## Overview
 
@@ -33,7 +32,7 @@ JSON Schema, and lets a Platform submit values for them.
 
 The extension is deliberately two-tier:
 
-- **Well-known families** — reserved keys under `com.shopify.fields.*` whose
+- **Well-known families** — reserved keys under `dev.ucp.shopping.fields.*` whose
   semantics, schema, and rendering expectations are fixed by this
   specification. *The key is the contract.* A Platform that models a
   well-known family renders its own native, localized UI for it and ignores
@@ -79,14 +78,14 @@ cart and/or checkout; the `config` carries the complete family-schema map.
 {
   "ucp": {
     "capabilities": {
-      "com.shopify.declared_fields": [
+      "dev.ucp.shopping.declared_fields": [
         {
           "version": "2026-07-29",
           "extends": ["dev.ucp.shopping.cart", "dev.ucp.shopping.checkout"],
-          "spec": "https://shopify.dev/ucp/declared-fields",
+          "spec": "https://ucp.dev/specification/declared-fields",
           "schema": "https://ucp.dev/schemas/shopping/declared_fields.json",
           "config": {
-            "com.shopify.fields.gifting": {
+            "dev.ucp.shopping.fields.gifting": {
               "$comment": "Well-known family: advertised schema MUST equal the published family schema.",
               "type": "object",
               "properties": {
@@ -136,7 +135,7 @@ value, each value validated by the family's schema:
 ```json
 {
   "declared_fields": {
-    "com.shopify.fields.gifting": {
+    "dev.ucp.shopping.fields.gifting": {
       "is_gift": true,
       "message": "Happy birthday, Ada!",
       "recipient_name": "Ada"
@@ -162,20 +161,20 @@ on property-level merging.
 
 ## Well-Known Families
 
-Reserved namespace: `com.shopify.fields.*`. Published schemas live in the
+Reserved namespace: `dev.ucp.shopping.fields.*`. Published schemas live in the
 extension schema under `#/$defs/families`. The initial vocabulary:
 
 | Family | Carries | Notes |
 | --- | --- | --- |
-| `com.shopify.fields.gifting` | `is_gift`, `message`, `recipient_name`, `recipient_email`, `sender_name` | Priced gift wrap is out of scope (effectful) |
-| `com.shopify.fields.order_note` | `note` | Distinct from delivery instructions |
-| `com.shopify.fields.delivery_instructions` | `instructions` | Informational; never alters rates or options |
-| `com.shopify.fields.procurement` | `po_number`, `account_reference` | Pass-through to the order record |
-| `com.shopify.fields.company` | `name` | Distinct from B2B company objects and tax identity |
-| `com.shopify.fields.date_of_birth` | `date` | Non-gating collection only |
-| `com.shopify.fields.referral_source` | `source`, `detail` | Buyer-reported; technical attribution is core |
-| `com.shopify.fields.additional_contact` | `name`, `role`, `email`, `phone` | Never the buyer's primary contact |
-| `com.shopify.fields.membership` | `member_id`, `program`, `attendee_name` | Benefit mechanics belong to Loyalty |
+| `dev.ucp.shopping.fields.gifting` | `is_gift`, `message`, `recipient_name`, `recipient_email`, `sender_name` | Priced gift wrap is out of scope (effectful) |
+| `dev.ucp.shopping.fields.order_note` | `note` | Distinct from delivery instructions |
+| `dev.ucp.shopping.fields.delivery_instructions` | `instructions` | Informational; never alters rates or options |
+| `dev.ucp.shopping.fields.procurement` | `po_number`, `account_reference` | Pass-through to the order record |
+| `dev.ucp.shopping.fields.company` | `name` | Distinct from B2B company objects and tax identity |
+| `dev.ucp.shopping.fields.date_of_birth` | `date` | Non-gating collection only |
+| `dev.ucp.shopping.fields.referral_source` | `source`, `detail` | Buyer-reported; technical attribution is core |
+| `dev.ucp.shopping.fields.additional_contact` | `name`, `role`, `email`, `phone` | Never the buyer's primary contact |
+| `dev.ucp.shopping.fields.membership` | `member_id`, `program`, `attendee_name` | Benefit mechanics belong to Loyalty |
 
 Rules:
 
