@@ -51,6 +51,7 @@ nav:
               - Embedded: specification/embedded-checkout.md
           - AP2 Mandates Extension: specification/ap2-mandates.md
           - Buyer Consent Extension: specification/buyer-consent.md
+          - Declared Fields Extension: specification/declared-fields.md
           - Discounts Extension: specification/discount.md
           - Fulfillment Extension: specification/fulfillment.md
           - Loyalty Extension: specification/loyalty.md
@@ -314,6 +315,12 @@ plugins:
               Buyer Consent Extension, defining data schemas for transmitting
               buyer privacy choices (analytics, marketing, personalization) to
               assist with privacy compliance (CCPA/GDPR).
+          - specification/declared-fields.md: >-
+              Declared Fields Extension (vendored, com.shopify), defining
+              two-tier reverse-domain data bags for incidental buyer data:
+              well-known semantic families with platform-native rendering and
+              JSON-Schema-described custom families with a bounded renderable
+              profile and fallback contract.
           - specification/discount.md: >-
               Discount Extension, covering discount code discovery, applied
               discounts, allocation method stacking orders, rejected code
